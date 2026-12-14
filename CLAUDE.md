@@ -26,6 +26,8 @@ ne jamais recopier d'un fichier à l'autre, renvoyer.
 - `dev/renaming.md` : la table des noms R vers Python, qui fait foi.
 - `dev/plans/` : plans datés, terminés (audit du 2026-07-12, conversion
   R) ; `dev/r-harness/` : le harnais de validation croisée R, figé.
+- `dev/audits/` : états des lieux datés, figés (vitesse du moteur,
+  2026-12-14).
 - Principes documentaires communs aux quatre dépôts de l'écosystème :
   `../../CARD_project/card/dev/decisions.md`.
 
@@ -100,13 +102,19 @@ utilisateurices : reformuler), références R limitées à une mention
 ## Commandes
 
 ```bash
-.python_env/bin/python -m pytest        # suite complète (~2 s)
+.python_env/bin/python -m pytest        # suite complète (~30 s, dont 22 s pour un test LTP)
 # validation côté consommateur :
 cd ../../CARD_project/card && .python_env/bin/python -m pytest
 ```
 
 Environnement : `.python_env/` ; dépendance déclarée pandas>=2.2
 (include_groups, observed=).
+
+card installe stase en éditable depuis CE dossier : ce qui s'y
+enregistre joue aussitôt dans les tests de card. Un remaniement à
+valeurs constantes se fait sur une branche, dans un worktree. La vitesse
+se mesure ici pour tout l'écosystème, card comprise, et ce qui relève de
+card lui part en message. Les deux repères : `dev/decisions.md`.
 
 ## Versions et citation
 

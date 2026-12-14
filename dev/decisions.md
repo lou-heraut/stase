@@ -60,3 +60,29 @@ travail assisté se fait dans stase et dans card.
    publier ICI **et** remonter la contrainte `stase>=` dans le pyproject
    de card, sinon elle ment. Doctrine complète : « Versions, en cinq
    phrases », en tête de `CHANGELOG.md`.
+
+## La vitesse se mesure ici, pour tout l'écosystème (2026-12-14)
+
+Le banc, les profils et leur lecture vivent dans stase, même quand la
+chaîne mesurée passe par les fiches de card, et même quand la cause est
+dans card. Raison donnée par Lou le 2026-12-14 : ne pas éparpiller les
+outils, et ne pas demander à card de refaire des mesures qui finiraient
+par désigner le moteur. stase est au plus près du moteur, et un profil
+y dit si le temps part dans stase ou dans une fonction de card. Ce qui
+relève de card lui part en message, mesures et lignes à l'appui, sans
+le corriger d'ici (`dev/audits/2026-12-14_speed.md`, C1 à C3). Le
+repère cesserait de tenir si card devait mesurer ce que stase ne voit
+pas, comme le chargement des fiches ou le rendu des figures.
+
+## Un remaniement à valeurs constantes se fait sur une branche (2026-12-14)
+
+card installe stase en mode éditable depuis ce dossier : ce qui s'y
+enregistre joue aussitôt dans les tests de card, y compris sur une
+branche de card en cours (`nomenclature`, en décembre 2026). Un
+remaniement qui ne doit changer aucune valeur, la vitesse ou un
+nettoyage, se fait donc sur une branche de stase extraite dans un
+worktree, avec son propre environnement, hors de la vue de card. Il
+revient dans `main` quand les goldens de stase et les empreintes de card
+(`card/tests/test_corpus_fingerprints.py`) sont verts. Raison : un échec
+dans card ne doit avoir qu'une cause possible. Lou a ouvert ces branches
+de test le 2026-12-14.
